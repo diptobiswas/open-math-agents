@@ -46,3 +46,7 @@ lake env lean NumericalCheck.lean
 ## Full registered theorem
 
 [Solution.lean](Solution.lean) proves both halves of the registered statement using only its statement file as an import. The pinned [checker verdict](root-verdict.json) accepts the theorem with the three allowed axioms. To evaluate all 4,547 prefix certificates in the kernel, the proof checks the residues before removing them and uses structurally recursive trial division on the proposed leftovers. The finite exclusion has bound two billion. The second half proves existence for every positive index assuming Dickson’s prime tuple conjecture.
+
+### Smaller certificate for upstream replay
+
+[Compact.lean](Compact.lean) contains the standalone proof submitted on the updated PR. The revised residue masks leave only the 1,648 actual survivors, compared with 9,193 candidate exceptions in the first kernel-accepted proof. The prime-prefix table is certified once by an explicit enumeration. The [pinned checker verdict](compact-verdict.json) accepts both parts of the root theorem.
