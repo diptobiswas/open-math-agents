@@ -1,0 +1,1 @@
+exceptional count <= 1000 cases 22 worst integer log bound ('0,1,1,1,1,1,1,1,1,1', 6926000737) strict lower bound for scaled log 2 6931471800

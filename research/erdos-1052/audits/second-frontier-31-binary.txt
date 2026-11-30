@@ -1,0 +1,1 @@
+second-largest <= 31 unrestricted terminal > 1000 counts {'path systems': 843, 'nodes': 34839, 'capacity': 6878, 'upper': 7168, 'over': 674, 'incompatible': 1464, 'decorated path': 293, 'binary and terminal': 72}
