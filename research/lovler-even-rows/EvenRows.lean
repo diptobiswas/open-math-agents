@@ -125,9 +125,91 @@ theorem infinite_even_entries {i : ℕ} (hi : 3 ≤ i) :
   rw [Nat.mod_eq_of_lt (by omega : j < j+1)] at cong
   exact ⟨2*p,⟨(twice_prime (by omega) prime (by omega)).2 (by omega),⟨p,by omega⟩⟩,by omega⟩
 
+/-- On odd halves larger than one, the fourth row detects precisely primes
+congruent to three modulo four. -/
+theorem four_odd {u : ℕ} (hu : 1 < u) (ho : u%2=1) :
+    Row 4 (2*u) ↔ u.Prime ∧ u%4=3 := by
+  have h₁ {d : ℕ} (hd : 1 < d) (hdv : d ∣ u) (h : Row 4 (2*u)) : d%4 = 3 := by
+    have odd_d : d%2=1 := by
+      by_contra! bad
+      have hd₂ : 2 ∣ d := by omega
+      have := hd₂.trans hdv
+      omega
+    by_contra! neg
+    have hmod : d%4=1 := by omega
+    have hd' := Nat.mod_add_div d 4
+    have hq : 0 < d/4 := by omega
+    apply ((even_criterion hu.le).1 h).2 (d/4) hq
+    rwa [show 4*(d/4)+1=d by omega]
+  constructor
+  · intro h
+    have hm := h₁ hu dvd_rfl h
+    refine ⟨?_,hm⟩
+    by_contra! hn
+    obtain ⟨a,⟨b,hab⟩,ha,halt⟩ := Nat.exists_dvd_of_not_prime2 hu hn
+    have hb : 1 < b := by
+      by_contra! h
+      interval_cases b <;> simp_all
+    have ham := h₁ ha (hab ▸ dvd_mul_right a b) h
+    have hbm := h₁ hb (hab ▸ dvd_mul_left b a) h
+    rw [hab,Nat.mul_mod,ham,hbm] at hm
+    contradiction
+  · rintro ⟨hp,hm⟩
+    apply (even_criterion hu.le).2
+    refine ⟨by omega,?_⟩
+    intro j hj hd
+    rcases (Nat.dvd_prime hp).1 hd with he | he <;> omega
+
+/-- Removing one factor of two from an even half preserves row-four membership
+when the remaining factor is odd. -/
+theorem four_double {u : ℕ} (hu : 0 < u) (ho : u%2=1) :
+    Row 4 (2*(2*u)) ↔ Row 4 (2*u) := by
+  rw [even_criterion (by omega),even_criterion hu]
+  have hf : ¬4 ∣ 2*u := by omega
+  have hg : ¬4 ∣ u := by omega
+  simp only [hf,hg,not_false_eq_true,true_and]
+  constructor
+  · intro h j hj hd
+    exact h j hj (dvd_mul_of_dvd_right hd 2)
+  · intro h j hj hd
+    apply h j hj
+    have hc : Nat.Coprime (4*j+1) 2 := (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) |>.symm
+    exact hc.dvd_of_dvd_mul_left hd
+
+/-- From u ≥ 4 onward, two successive even candidates in the fourth row
+are exactly the pairs 4p, 4p+2 corresponding to Sophie Germain primes
+p congruent to 3 modulo 4. -/
+theorem fourth_row_pairs {u : ℕ} (hu : 4 ≤ u) :
+    Row 4 (2*u) ∧ Row 4 (2*(u+1)) ↔
+      ∃ p : ℕ, u=2*p ∧ p.Prime ∧ p%4=3 ∧ (2*p+1).Prime := by
+  constructor
+  · rintro ⟨h,k⟩
+    have f (v : ℕ) (hv : 4 ≤ v) (ha : Row 4 (2*v)) : v%4=2 ∨ v%4=3 := by
+      obtain ⟨h₀,h₁⟩ := (even_criterion (by omega)).1 ha
+      have nq := h₁ (v/4) (by omega)
+      have hr := Nat.mod_add_div v 4
+      by_contra! hneg
+      have he : v%4=1 := by omega
+      apply nq
+      rw [show 4*(v/4)+1=v by omega]
+    have ha := f u hu h
+    have hb := f (u+1) (by omega) k
+    let p := u/2
+    have up : u=2*p := by dsimp [p]; omega
+    have oddp : p%2=1 := by dsimp [p]; omega
+    have ppos : 1<p := by omega
+    have hp := (four_odd ppos oddp).1 ((four_double (by omega) oddp).1 (up ▸ h))
+    exact ⟨p,up,hp.1,hp.2,((four_odd (by omega) (by omega : (2*p+1)%2=1)).1 (up ▸ k)).1⟩
+  · rintro ⟨p,rfl,hp,hm,hq⟩
+    have oddp : p%2=1 := by omega
+    exact ⟨(four_double hp.pos oddp).2 ((four_odd hp.one_lt oddp).2 ⟨hp,hm⟩),
+      (four_odd hq.one_lt (by omega)).2 ⟨hq,by omega⟩⟩
+
 end EvenRows
 
 #print axioms EvenRows.even_criterion
 #print axioms EvenRows.initial_run
 #print axioms EvenRows.later_run_bound
 #print axioms EvenRows.infinite_even_entries
+
+#print axioms EvenRows.fourth_row_pairs
