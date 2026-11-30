@@ -1,0 +1,20 @@
+last center sum below 100003 with fewer than two strict pairs: 4089
+plateau 8 2
+plateau 9 2
+plateau 48 0
+plateau 54 2
+plateau 198 1
+plateau 201 0
+plateau 258 0
+plateau 348 1
+plateau 393 0
+plateau 453 0
+plateau 558 0
+plateau 573 0
+plateau 633 0
+plateau 678 0
+plateau 1623 0
+plateau 2103 0
+two distinct unequal-center pairs for every m in [100001, 10000000000]
+largest small center used 49947 blocks 19074 fallback 648
+A175931 checked through n=30000000001
