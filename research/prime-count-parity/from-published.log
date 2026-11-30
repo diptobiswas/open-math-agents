@@ -1,0 +1,7 @@
+../ongoing/parity57811/FromPublished.lean:199:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../ongoing/parity57811/FromPublished.lean:368:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'A057811Published.from_published' depends on axioms: [propext, Classical.choice, Quot.sound]
