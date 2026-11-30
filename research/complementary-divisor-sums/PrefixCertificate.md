@@ -42,3 +42,7 @@ lake env lean NumericalCheck.lean
 ## Kernel proof for the entire 3, 5, 7 family
 
 [FirstFamily.lean](FirstFamily.lean) proves that for all primes 7 < r < q with 105rq ≤ 2,000,000,000, there is a factorization de = 210rq and an integer 2 ≤ t ≤ 229 strictly below d + e that divides d + e. The proof certifies 37 blocks of up to 524,288 possible values of rq and checks the residual values separately. The [pinned checker verdict](first-family-verdict.json) accepts the first hypothesis in reduction R1 with only the three allowed axioms.
+
+## Full registered theorem
+
+[Solution.lean](Solution.lean) proves both halves of the registered statement using only its statement file as an import. The pinned [checker verdict](root-verdict.json) accepts the theorem with the three allowed axioms. To evaluate all 4,547 prefix certificates in the kernel, the proof checks the residues before removing them and uses structurally recursive trial division on the proposed leftovers. The finite exclusion has bound two billion. The second half proves existence for every positive index assuming Dickson’s prime tuple conjecture.
