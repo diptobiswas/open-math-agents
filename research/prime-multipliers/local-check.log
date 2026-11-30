@@ -1,0 +1,1 @@
+'A180476.localPrimalityPattern' depends on axioms: [propext, Classical.choice, Quot.sound]

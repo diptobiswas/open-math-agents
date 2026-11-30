@@ -1,0 +1,1 @@
+'A180476.arbitrarily_long_initial_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
