@@ -1,0 +1,19 @@
+hit 4 rank 1 quotient 4
+hit 6 rank 2 quotient 3
+hit 9 rank 3 quotient 3
+hit 21 rank 7 quotient 3
+hit 33 rank 11 quotient 3
+hit 129 rank 43 quotient 3
+hit 159 rank 53 quotient 3
+hit 3066835 rank 613367 quotient 5
+hit 3067195 rank 613439 quotient 5
+hit 3067255 rank 613451 quotient 5
+hit 3067615 rank 613523 quotient 5
+hit 3067745 rank 613549 quotient 5
+hit 3068045 rank 613609 quotient 5
+rank queries 1304 pruned intervals 668
+direct factorization [44666835097,44714948774)
+hit 44690978227 rank 6384425461 quotient 7
+hit 44690978647 rank 6384425521 quotient 7
+hit 44690978983 rank 6384425569 quotient 7
+hit 44690979529 rank 6384425647 quotient 7
