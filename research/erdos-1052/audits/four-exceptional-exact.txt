@@ -1,0 +1,66 @@
+fixed configurations 108 exact terminal searches 0 states 0 largest recipient cutoff 0 solutions 0
+5 absent or exponent at least 5 fixed configurations 233 unresolved 0
+first two paths 14 largest third-power bound 58 final path configurations 24 unresolved 0
+first 7 [7] second bound 41 gap 0.14391963306739228
+first 7 [7, 13] second bound 82 gap 0.07806729714949937
+first 11 [11] second bound 45 gap 0.13453133088374167
+through first 7 [7] counts [10, 7, 0, 0] missing 0
+through first 7 [7, 13] counts [26, 64, 0, 0] missing 0
+through first 11 [11] counts [32, 64, 0, 0] missing 0
+5 exponent 2 checked [32, 64, 0, 0] largest third bound 244 largest terminal cutoff 0 unresolved 0
+first 7 [7] second bound 566 gap 0.012214961231606465
+first 7 [7, 13] second bound None gap 5.607094898677571e-08
+first 19 [19] second bound 116 gap 0.05672452543276641
+first 19 [19, 37] second bound 193 gap 0.0350076231437618
+first 19 [19, 37, 73] second bound 314 gap 0.021788549488196893
+first 31 [31] second bound 107 gap 0.061251073769946644
+first 31 [31, 61] second bound 145 gap 0.04586174711043758
+first 31 [11, 31, 61] second bound 177 gap 0.03797630700391227
+first 43 [43] second bound 118 gap 0.05557086196615818
+first 49 [7] second bound 52 gap 0.11804907252822006
+first 49 [7, 13] second bound 132 gap 0.05020669349192929
+first 67 [67] second bound 103 gap 0.06325956593929664
+through first 7 [7] counts [56, 4757, 71, 3331] missing 1
+through first 19 [19] counts [64, 4765, 71, 3331] missing 2
+through first 19 [19, 37] counts [75, 4834, 73, 3333] missing 2
+through first 19 [19, 37, 73] counts [96, 4966, 77, 3457] missing 3
+through first 31 [31] counts [104, 4966, 77, 3457] missing 3
+through first 31 [31, 61] counts [116, 4970, 77, 3457] missing 3
+through first 31 [11, 31, 61] counts [131, 4986, 77, 3457] missing 3
+through first 43 [43] counts [139, 4986, 77, 3457] missing 3
+through first 49 [7] counts [139, 4986, 77, 3457] missing 3
+through first 49 [7, 13] counts [139, 4986, 77, 3457] missing 3
+through first 67 [67] counts [145, 4986, 77, 3457] missing 3
+5 exponent 1 checked [145, 4986, 77, 3457] largest third bound 41523 largest terminal cutoff 16384 unresolved 3
+('third', 7, 31, frozenset({31, 61, 7}), Fraction(2135, 2048), None)
+('second', 7, frozenset({13, 7}), Fraction(65, 64), None)
+('third', 19, 31, frozenset({19, 37, 73, 11, 61, 31}), Fraction(8833, 8192), None)
+binary 16 second limit 305192 candidate paths 13281
+branch 0 binary 16 counts {'choices3': 13281, 'choices2': 40763, 'valuation or required paths': 51435, 'terminal searches': 15, 'terminal states': 1493} unresolved 0
+binary 18 second limit 203602 candidate paths 9253
+branch 0 binary 18 counts {'choices3': 22534, 'choices2': 42870, 'valuation or required paths': 62764, 'terminal searches': 15, 'terminal states': 1493} unresolved 0
+binary 20 second limit 277025 candidate paths 8609
+branch 0 binary 20 counts {'choices3': 31143, 'choices2': 43524, 'valuation or required paths': 71989, 'terminal searches': 15, 'terminal states': 1493} unresolved 0
+binary 22 second limit 184418 candidate paths 8456
+branch 0 binary 22 counts {'choices3': 39599, 'choices2': 43748, 'valuation or required paths': 80652, 'terminal searches': 15, 'terminal states': 1493} unresolved 0
+binary 24 second limit 183554 candidate paths 8426
+branch 0 binary 24 counts {'choices3': 48025, 'choices2': 43748, 'valuation or required paths': 89078, 'terminal searches': 15, 'terminal states': 1493} unresolved 0
+binary None second limit 170027584 candidate paths 8731
+branch 0 binary None counts {'choices3': 56756, 'choices2': 266049, 'valuation or required paths': 314814, 'terminal searches': 1199, 'terminal states': 165535} unresolved 0
+remaining 0
+branch 1 binary 16 counts {'choices2': 264, 'valuation or required paths': 252, 'terminal searches': 3, 'terminal states': 21} unresolved 0
+branch 1 binary 18 counts {'choices2': 264, 'valuation or required paths': 253, 'terminal searches': 3, 'terminal states': 21} unresolved 0
+branch 1 binary 20 counts {'choices2': 270, 'valuation or required paths': 259, 'terminal searches': 3, 'terminal states': 21} unresolved 0
+branch 1 binary 22 counts {'choices2': 277, 'valuation or required paths': 266, 'terminal searches': 3, 'terminal states': 21} unresolved 0
+branch 1 binary 24 counts {'choices2': 277, 'valuation or required paths': 267, 'terminal searches': 3, 'terminal states': 21} unresolved 0
+branch 1 binary None counts {'choices2': 567, 'valuation or required paths': 430, 'terminal searches': 46, 'terminal states': 380} unresolved 0
+remaining 0
+branch 2 binary 16 counts {'choices2': 417, 'valuation or required paths': 412, 'terminal searches': 1, 'terminal states': 1} unresolved 0
+branch 2 binary 18 counts {'choices2': 417, 'valuation or required paths': 413, 'terminal searches': 1, 'terminal states': 1} unresolved 0
+branch 2 binary 20 counts {'choices2': 417, 'valuation or required paths': 413, 'terminal searches': 1, 'terminal states': 1} unresolved 0
+branch 2 binary 22 counts {'choices2': 417, 'valuation or required paths': 414, 'terminal searches': 1, 'terminal states': 1} unresolved 0
+branch 2 binary 24 counts {'choices2': 417, 'valuation or required paths': 415, 'terminal searches': 1, 'terminal states': 1} unresolved 0
+branch 2 binary None counts {'choices2': 860, 'valuation or required paths': 757, 'terminal searches': 54, 'terminal states': 278} unresolved 0
+remaining 0
+known counts of exceptional primes above 5 [0, 0, 0, 1, 5]
+classification through four exceptional primes: [6, 60, 90, 87360]

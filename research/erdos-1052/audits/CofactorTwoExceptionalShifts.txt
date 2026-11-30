@@ -1,0 +1,2 @@
+'UnitaryResearch.CofactorTwoExceptionalShifts.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryResearch.CofactorTwoExceptionalShifts.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
