@@ -1,1 +1,2 @@
 'PrimeWindowMass.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindowMass.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]

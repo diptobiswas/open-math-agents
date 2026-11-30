@@ -51,5 +51,32 @@ theorem bounds {X w : ℕ} (fits : w≤X) :
         mono (by have h := Finset.mem_range.mp hj; omega)
       _ = _ := by simp [F]
 
+
+/-- The boundary error in replacing the average by the terminal even-prime
+count is at most the square of the window length. -/
+theorem discrepancy {X w : ℕ} (fits : w≤X) :
+    let F := fun m => Nat.count Nat.Prime m / 2
+    let M := ∑ m ∈ Finset.range X, (F (m+1)-F (m+1-w))
+    w * F X ≤ M + w^2 := by
+  let F := fun m => Nat.count Nat.Prime m / 2
+  have lip (u k : ℕ) : Nat.count Nat.Prime (u+k) ≤ Nat.count Nat.Prime u+k := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [← Nat.add_assoc,Nat.count_succ]
+      split <;> omega
+  have close : F X ≤ F (X-w)+w := by
+    have d := lip (X-w) w
+    rw [Nat.sub_add_cancel fits] at d
+    dsimp [F]; omega
+  have b := (bounds fits).1
+  have upper := Nat.mul_le_mul_left w close
+  rw [Nat.mul_add] at upper
+  change w*F X ≤ (∑ m ∈ Finset.range X, (F (m+1)-F (m+1-w))) + w^2
+  calc
+    _ ≤ w*F (X-w)+w*w := upper
+    _ ≤ _ := by simpa only [pow_two] using Nat.add_le_add_right b (w*w)
+
 end PrimeWindowMass
 #print axioms PrimeWindowMass.bounds
+#print axioms PrimeWindowMass.discrepancy
