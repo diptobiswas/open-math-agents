@@ -1,6 +1,6 @@
 # Complementary divisor sums and the fifth term of A128276
 
-Kok Seng Chua asks for the least product of five odd primes for which every pair of complementary divisors of twice that product has prime sum. No such product exists through **1,000,000,000,000**. The exhaustive search below covers 30,540,062,969 distinct products. Over the original range through 2,000,000,000, every product of five distinct odd primes has a complementary divisor sum divisible by a prime at most **229**. The constant is attained. An independent integer sieve confirms the exclusion through 100,000,000,000.
+Kok Seng Chua asks for the least product of five odd primes for which every pair of complementary divisors of twice that product has prime sum. No such product exists through **1,000,000,000,000**. The exhaustive search below covers 30,540,062,969 distinct products. Over the original range through 2,000,000,000, every product of five distinct odd primes has a complementary divisor sum divisible by a prime at most **229**. The constant is attained. An independent segmented integer sieve confirms the exclusion through the same trillion bound.
 
 Assuming Dickson's prime tuple conjecture, **every even squarefree positive integer** N admits arbitrarily large primes q such that every complementary divisor sum of Nq is prime. This proves the conditional existence of every term of A128276. The accompanying Lean file proves this theorem for arbitrary N and verifies the reduction of the registered statement to two explicit finite searches. The numerical searches are provided in C++.
 
@@ -28,7 +28,7 @@ For each divisor d of 2b use the sum dq + 2b/d. The 32 divisors produce all 32 c
 
 For each of the 2,534 survivors at the original bound, trial division gives a proper prime divisor at most 229 for at least one sum. In the hardest case m = 1,448,779,515 = 3 × 5 × 59 × 157 × 10427, none of its 32 sums is divisible by a prime less than 229. One pair is 615193 × 4710 = 2m, with sum 619903 = 229 × 2707. The last equality and the minimum over all 32 pairs can be checked directly by the short Python verifier.
 
-The second program enumerates **odd integers** in segments and sieves the two necessary primes m + 2 and 2m + 1. Through two billion, 12,354,368 integers survive. Direct trial division leaves 771,864 products of five distinct odd primes. The independent program checks the odd divisor of each complementary pair by trial division and finds zero successes. At 100,000,000,000 the same independent program finds 436,224,991 integers passing the two-prime filter and 35,199,059 remaining five-prime products. Again none passes every divisor-pair test.
+The second program enumerates **odd integers** in segments and sieves the two necessary primes m + 2 and 2m + 1. Through two billion, 12,354,368 integers survive. Direct trial division leaves 771,864 products of five distinct odd primes. The independent program checks the odd divisor of each complementary pair by trial division and finds zero successes. At 100,000,000,000 the same independent program finds 436,224,991 integers passing the two-prime filter and 35,199,059 remaining five-prime products. Again none passes every divisor-pair test. Through one trillion, the [independent run](independent-1t.log) found 3,645,704,872 integers with both necessary primes, then 327,480,063 products of five distinct odd primes. Zero passed all the remaining tests. The [first algorithm](search-1t.log) enumerates the five-prime products before filtering.
 
 ## Reproduce
 
@@ -43,7 +43,8 @@ cmp cert-local.txt cert.txt
 c++ -O3 -std=c++17 independent.cpp -o independent
 ./independent 2000000000
 ./independent 100000000000
+./independent 1000000000000
 python3 verify_witnesses.py
 ```
 
-The upstream checker uses the project's pinned Lean 4.33.1 and Mathlib. Its verdict is attached. The two remaining Lean hypotheses partition the bounded search according to whether the first three prime factors are 3, 5, 7. The exact fifth term remains unknown.
+The [complete certificate](PrefixCertificate.md) discharges both parts of the registered theorem. The pinned Lean checker verifies the bound of two billion. The two independent integer programs establish the separate computational bound of one trillion. The exact fifth term remains unknown.
