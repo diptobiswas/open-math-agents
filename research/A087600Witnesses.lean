@@ -47,4 +47,13 @@ theorem length_twenty_one : a 21 ≠ 0 := by
   unfold isTriangular
   rw [show 8*76612213725224004765+1 = 24756770989^2 by decide,Nat.sqrt_eq']
 
+theorem length_twenty_two : a 22 ≠ 0 := by
+  apply nonzero_of_witness 22 66935936095 (by decide) (by decide)
+  change isTriangular (adjacentDifferences 2240209770490429892560)
+  have e : adjacentDifferences 2240209770490429892560 = 24229207459427117316 := by
+    decide
+  rw [e]
+  unfold isTriangular
+  rw [show 8*24229207459427117316+1 = 13922415727^2 by decide,Nat.sqrt_eq']
+
 end OMA.A087600Witnesses
