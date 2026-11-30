@@ -1,0 +1,56 @@
+match n=1 offset=0 digits=1
+match n=1 offset=1 digits=1
+digits 1 candidates 2 matches 2
+digits 2 candidates 0 matches 0
+match n=4 offset=1 digits=3
+match n=7 offset=1 digits=3
+digits 3 candidates 2 matches 2
+digits 4 candidates 2 matches 0
+match n=41 offset=1 digits=5
+digits 5 candidates 5 matches 1
+match n=77 offset=0 digits=6
+digits 6 candidates 10 matches 1
+match n=105 offset=1 digits=7
+match n=108 offset=1 digits=7
+digits 7 candidates 3 matches 2
+digits 8 candidates 6 matches 0
+digits 9 candidates 10 matches 0
+digits 10 candidates 24 matches 0
+digits 11 candidates 50 matches 0
+digits 12 candidates 111 matches 0
+digits 13 candidates 31 matches 0
+digits 14 candidates 45 matches 0
+digits 15 candidates 108 matches 0
+digits 16 candidates 265 matches 0
+digits 17 candidates 519 matches 0
+digits 18 candidates 1104 matches 0
+digits 19 candidates 239 matches 0
+digits 20 candidates 511 matches 0
+digits 21 candidates 1063 matches 0
+digits 22 candidates 2450 matches 0
+digits 23 candidates 5184 matches 0
+digits 24 candidates 11156 matches 0
+digits 25 candidates 2390 matches 0
+digits 26 candidates 5168 matches 0
+digits 27 candidates 11188 matches 0
+digits 28 candidates 23980 matches 0
+digits 29 candidates 51743 matches 0
+digits 30 candidates 111463 matches 0
+digits 31 candidates 23892 matches 0
+digits 32 candidates 51682 matches 0
+digits 33 candidates 111370 matches 0
+digits 34 candidates 238701 matches 0
+digits 35 candidates 518166 matches 0
+digits 36 candidates 1116481 matches 0
+digits 37 candidates 240554 matches 0
+digits 38 candidates 518539 matches 0
+digits 39 candidates 1117708 matches 0
+digits 40 candidates 2402770 matches 0
+digits 41 candidates 5179771 matches 0
+digits 42 candidates 11159803 matches 0
+digits 43 candidates 2403819 matches 0
+digits 44 candidates 5181093 matches 0
+digits 45 candidates 11157378 matches 0
+digits 46 candidates 24036740 matches 0
+digits 47 candidates 51801687 matches 0
+digits 48 candidates 111595099 matches 0
