@@ -25,3 +25,15 @@ A separate exhaustive integer enumeration found 133,694,759 distinct pairs with 
 The enumeration processes second coordinates in increasing order. An addition step reaching second coordinate n comes from a smaller second coordinate. A nontrivial product comes from a proper factorization of n, and the base pair is the only pair with second coordinate 1. Equal first coordinates are deduplicated for each fixed second coordinate. An induction on the generation rules shows that every first coordinate also occurs as a second coordinate, so the enumeration tests absence from both.
 
 Compile with `c++ -O3 -std=c++17 enumerate.cpp -o enumerate` and run `./enumerate 100000 absences.txt`. The Lean file was checked using `lake env lean` in the pinned formal-conjectures checkout at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, with the registered A053403 statement module built. Both modular theorems print their axiom dependencies.
+
+## How many distinct coordinates must occur?
+
+Let V(X) count the positive integers up to X that occur as coordinates. For every nonnegative integer j, the kernel-checked inequality is
+
+    4^j ≤ 2 V(5·3^j)².
+
+In particular V(X) grows at least as fast as a positive constant times X raised to log(2)/log(3), an exponent greater than 0.63. To see this for every large X, choose j with 5·3^j ≤ X < 5·3^(j+1) and use monotonicity. [Lean counting proof](Count.lean)
+
+Start at (1,2). Give every pair (a,b) two children, (b,a+b) and (a,2b). The latter is obtained by multiplying by (1,2). For 0 < a < b the children's second-to-first ratios lie on opposite sides of 2. Each operation is injective, so level k has exactly 2^k distinct generated pairs.
+
+Assign weight 5a+12b to a pair. The two children together weigh 17a+41b, at most 41/12 times the parent’s weight. Level 2j therefore has total weight at most 29·3^j·4^j, using 41² ≤ 3·4·12². A pair with b > 5·3^j weighs more than 60·3^j. At least half of the 4^j pairs have both coordinates at most 5·3^j. Every such pair lies in the Cartesian square of the represented integers up to that threshold, proving the bound.
