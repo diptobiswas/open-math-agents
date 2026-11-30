@@ -38,3 +38,7 @@ lake env lean NumericalCheck.lean
 ## Kernel proof for the 676 remaining products
 
 [Terminal.lean](Terminal.lean) lists all 676 inputs in strictly increasing order. For each input it proves that one divisor of twice the input has a composite complementary sum. The pinned Lean kernel checked the list length, strict ordering and every individual witness. Its [axiom report](terminal-v3.log) records no axioms for the length or ordering and only propositional extensionality and quotient soundness for the exclusion theorem. The coverage statement connecting all eligible products to the list is a separate part of the argument.
+
+## Kernel proof for the entire 3, 5, 7 family
+
+[FirstFamily.lean](FirstFamily.lean) proves that for all primes 7 < r < q with 105rq ≤ 2,000,000,000, there is a factorization de = 210rq and an integer 2 ≤ t ≤ 229 strictly below d + e that divides d + e. The proof certifies 37 blocks of up to 524,288 possible values of rq and checks the residual values separately. The [pinned checker verdict](first-family-verdict.json) accepts the first hypothesis in reduction R1 with only the three allowed axioms.
