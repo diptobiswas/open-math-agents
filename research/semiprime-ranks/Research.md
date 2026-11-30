@@ -2,6 +2,8 @@
 
 Exactly seventeen semiprimes at most 10¹⁷ are divisible by their one-based index among the semiprimes. In particular the eighteenth term of A357741, if it exists, exceeds 10¹⁷. Martin Ehrenstein posed this finite conjecture in 2022. Lucas A. Brown had already reported all seventeen hits through 8,040,423,200,947. We reproduce the hits independently and exclude the entire remaining interval. [OEIS A357741](https://oeis.org/A357741)
 
+The same argument excludes an eighteenth term through **32,993,375,328,639,600,570**. This also gives a bound for the index sequence A106125. At the extended endpoint the rank is at least 2,999,396,975,779,014,280, so its eighteenth qualifying index, if one exists, is strictly larger. [OEIS A106125](https://oeis.org/A106125)
+
 ## The rank and its quotient
 
 Write R(x) for the number of products of exactly two primes at most x, counting a square once. Ordering the two factors gives
@@ -37,6 +39,12 @@ We bisect this remaining range. An interval [a,b] contains no solution with quot
 | 5 | 3066835, 3067195, 3067255, 3067615, 3067745, 3068045 |
 | 7 | 44690978227, 44690978647, 44690978983, 44690979529 |
 
+## Extension and Lean reduction
+
+Starting at 10¹⁷, we extend the factor grid and use the same inequalities on another 1,722 closed intervals. Near the endpoint the step size is reduced to preserve the lower-rank inequality. The last certified interval ends at 32,993,375,328,639,600,570. No assertion about the next integer is needed.
+
+The companion Lean reduction uses monotonicity to cover the original range using 1,862 checkpoint intervals before the central window and 2,847 after it. It proves that all seventeen values listed above are the only possible values under four explicit numerical hypotheses. The first is direct enumeration through 10⁷. The second checks the quotient-seven hits and the two endpoint bounds of the central window. The third and fourth are the two sets of checkpoint inequalities. The script mesh.py verifies these inequalities using the analytic bounds and 1,561 exact ranks where those bounds are insufficient. A second segmented sieve verifies all 1,561 ranks from 932,153 distinct large prime counts. At the inclusive right endpoint of the central window direct factorization is unnecessary because it is not divisible by seven.
+
 ## Reproduce the proof
 
 Run these commands in this directory with Python 3 and a C++17 compiler.
@@ -48,6 +56,9 @@ c++ -std=c++17 -O3 independent.cpp -o independent
 ./independent
 c++ -std=c++17 -O3 -DREPLAY low.cpp -o replay
 ./replay
+python3 extension.py
+./independent mesh-ranks.txt
+python3 mesh.py
 ```
 
 The independent verifier reconstructs all 1,304 certified endpoint ranks. It sieves every prime-counting argument needed, up to 36,498,586,845, using a segmented Eratosthenes sieve and the ordered-pair formula. This includes 447,246 distinct prime-counting arguments above ten million. The replay executable then uses only those verified ranks and its own segmented factorizations. It does not link to a prime-counting library. The original certificate generator uses libprimecount in place of the independent sieve. To regenerate the endpoint file, compile low.cpp without `-DREPLAY` and link it to libprimecount. The two executions give identical lists.

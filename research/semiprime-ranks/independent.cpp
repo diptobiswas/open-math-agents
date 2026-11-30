@@ -8,8 +8,8 @@
 #include <vector>
 using U=std::uint64_t;
 constexpr U small=10000000, slots=1<<18;
-int main(){
-    std::ifstream in("rank-certificate.txt");std::vector<std::pair<U,U>> ranks;U x,w;
+int main(int argc,char** argv){
+    std::ifstream in(argc>1?argv[1]:"rank-certificate.txt");std::vector<std::pair<U,U>> ranks;U x,w;
     while(in>>x>>w)ranks.push_back({x,w});
     if(ranks.empty())return 2;
     std::vector<unsigned> ps,pi(small+1);
