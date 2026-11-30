@@ -25,10 +25,22 @@ cap = 3 * pc[cutoff] // 7
 for x in range(cutoff):
     assert pc[x]//7 + tail[x//2] <= min(tail[x],cap)
 assert (tail[148], tail[74], pc[148], pc[149]) == (13,9,34,35)
+# The test for a strict improvement is at the integer immediately before p_(7n).
+small_primes = [x for x in range(2,cutoff+1) if pc[x] > pc[x-1]]
+equalities = {}
+for n in range(1, len(small_primes)//7 + 1):
+    prime = small_primes[7*n-1]
+    x = prime-1
+    if min(tail[x],cap)-tail[x//2] < n:
+        assert tail[x] <= cap and tail[x//2] <= cap
+        assert tail[x]-tail[x//2] < n
+        equalities[n] = prime
+assert equalities == {5:149, 7:227}
 if __name__ == '__main__':
     print('dyadic inequalities verified up to', analytic_cutoff)
     print('finite two-level certificate verified for', cutoff, 'starting values')
     print('pi(941) =', pc[cutoff], 'tail floor =', cap)
+    print('all equality cases:', equalities)
     i = 0
     intervals = []
     while i < cutoff:

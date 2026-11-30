@@ -1,6 +1,6 @@
 # The sharp factor seven for derived Ramanujan primes
 
-**diptobiswas · 30 November 2026** For every positive integer $n$, the prime index of the $n$-th derived Ramanujan prime is at most $7n$. Equality holds at $n=5$, where the derived Ramanujan prime is 149 and its prime index is 35. This proves the bound proposed by T. D. Noe in 2011. Paksoy had proved the asymptotic index $4n$ and the global upper bound $p_{9n}$, improved to $p_{8n}$ for $n\ge5315$. [OEIS A192820](https://oeis.org/A192820) · [Paksoy, Corollaries 4 and 5](https://arxiv.org/pdf/1210.6991)
+**diptobiswas · 30 November 2026** For every positive integer $n$, the prime index of the $n$-th derived Ramanujan prime is at most $7n$. Equality holds exactly at $n=5$ and $n=7$, with derived Ramanujan primes 149 and 227, respectively. This proves the bound proposed by T. D. Noe in 2011. Paksoy had proved the asymptotic index $4n$ and the global upper bound $p_{9n}$, improved to $p_{8n}$ for $n\ge5315$. [OEIS A192820](https://oeis.org/A192820) · [Paksoy, Corollaries 4 and 5](https://arxiv.org/pdf/1210.6991)
 
 ## Two estimates for ordinary primes
 
@@ -35,6 +35,6 @@ $$
 
 We have proved $D(x)\ge\lfloor P(x)/7\rfloor$ at every nonnegative integer. For any positive $n$ take $b=p_{7n}$, the $7n$-th prime with $p_1=2$. For every integer $y\ge b$, $D(y)\ge n$. The least permanent threshold $R'_n$ exists, is at most $b$, and satisfies $P(R'_n)\le 7n$.
 
-Finally, $B(148)=13$ and $B(74)=9$ are below the uniform tail bound 68, so they equal the corresponding values of $C$. Hence $D(148)=4$, while every integer from $p_{35}=149$ onward has $D(y)\ge5$. This gives $R'_5=149$ and proves sharpness.
+To classify equality, let $p=p_{7n}$. We already know that $D(y)\ge n$ for all $y\ge p$. Thus $R'_n=p$ exactly when $D(p-1)<n$. If $p-1\ge941$, the stronger real-valued estimate gives $D(p-1)\ge(7n-1)/7$. Integrality forces $D(p-1)\ge n$. For the remaining 22 indices the script checks the finite lower bound at $p-1$. It is at least $n$ except at $n=5$ and $n=7$. At the exceptions the tail minima are below 68 and hence exact. They give $D(148)=13-9=4$ and $D(226)=18-12=6$. Therefore $R'_5=149$ and $R'_7=227$, and every other index has $P(R'_n)<7n$.
 
 The script uses Python's standard library and integer arithmetic. Run it with `python3 check.py`.
