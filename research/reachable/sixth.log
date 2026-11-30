@@ -1,0 +1,10 @@
+rows 8000/37760
+rows 16000/37760
+rows 24000/37760
+rows 32000/37760
+positive in bitmap 108805491
+partition bytes 6917658512
+positive 451572161
+zero 1
+count 451572162
+positive checksum sum e8589924209459ca xor fafb64d97519b752

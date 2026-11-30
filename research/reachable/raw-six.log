@@ -1,0 +1,11 @@
+previous level 1 count 3
+previous level 2 count 6
+previous level 3 count 24
+previous level 4 count 300
+previous level 5 count 37761
+input rows 8000/37761
+input rows 16000/37761
+input rows 24000/37761
+input rows 32000/37761
+count 451572162
+positive checksum sum e8589924209459ca xor fafb64d97519b752
