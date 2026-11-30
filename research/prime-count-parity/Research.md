@@ -39,3 +39,7 @@ The finite inequality now gives liminf E(X)/X ≥ 1/32 − 1/64 + c = 1/64 + c. 
 ## Lean scope
 
 The accompanying reduction proves the finite window inequality, sums it over all endpoints, and converts the three quantitative estimates to the exact registered theorem. Its three hypotheses are the lower bound for M, the upper bound for W, and a positive lower density for B. The analytic estimates above use the cited papers and the prime number theorem. Their Lean formalizations remain open.
+
+## Kernel-checked links to the analytic inputs
+
+[WindowMass.lean](WindowMass.lean) proves an exact telescoping identity and squeezes the number of marked primes between h times the prime count divided by two at the two endpoints, with integer rounding. [PairWeights.lean](PairWeights.lean) proves the triangular weight bound for every finite set of integers and every window width. [ShortIntervals.lean](ShortIntervals.lean) transfers a positive density of variable-length intervals containing exactly three primes to a positive density of the required fixed-width windows. The transfer includes integer rounding, endpoint effects and an explicit retained fraction c/4. Each file passed the pinned kernel. The corresponding axiom reports are [mass](window-mass.log), [pairs](pair-weights.log) and [short intervals](short-intervals.log).
