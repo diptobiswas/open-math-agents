@@ -34,3 +34,7 @@ This is executable Lean evidence for the entire finite claim. The file carries i
 python3 prefix_certificate.py
 lake env lean NumericalCheck.lean
 ```
+
+## Kernel proof for the 676 remaining products
+
+[Terminal.lean](Terminal.lean) lists all 676 inputs in strictly increasing order. For each input it proves that one divisor of twice the input has a composite complementary sum. The pinned Lean kernel checked the list length, strict ordering and every individual witness. Its [axiom report](terminal-v3.log) records no axioms for the length or ordering and only propositional extensionality and quotient soundness for the exclusion theorem. The coverage statement connecting all eligible products to the list is a separate part of the argument.

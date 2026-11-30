@@ -1,0 +1,3 @@
+'A128276Terminal.count' does not depend on any axioms
+'A128276Terminal.sorted_inputs' does not depend on any axioms
+'A128276Terminal.excluded' depends on axioms: [propext, Quot.sound]
